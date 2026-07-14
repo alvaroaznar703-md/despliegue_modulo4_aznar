@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import sequelize from "./database/connection.js";
 import usuario from "./database/models/usuario.js";
 import usuarioRoutes from "./routes/usuario.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,6 +13,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 app.use("/api/usuarios", usuarioRoutes);
+
+app.use("/api", authRoutes);
 
 
 
