@@ -1,7 +1,7 @@
 import "dotenv/config.js";
 import usuario from "../database/models/usuario.js";
-import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
 
 
 export async function login(email, password) {
@@ -13,12 +13,13 @@ export async function login(email, password) {
      if (!user) {
         return null;
     }
-
-    const passwordValida = await bcrypt.compare(password, user.password);
+     const passwordValida = await bcrypt.compare( password, user.password);
 
     if (!passwordValida) {
         return null;
     }
+
+
 
     const token= jwt.sign(
         {

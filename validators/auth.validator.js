@@ -7,7 +7,4 @@ export const loginValidator = [
         .isEmail()
         .withMessage("Debe ser un email válido"),
 
-    body("password")
-        .notEmpty()
-        .withMessage("La contraseña es obligatoria")
 ];

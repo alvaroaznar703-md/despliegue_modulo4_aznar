@@ -14,7 +14,8 @@ export async function login(req, res) {
 
         return res.status(200).json({
     mensaje: "Login exitoso",
-    resultado
+    token: resultado.token,
+        usuario: resultado.usuario
 });
     
     } catch (error) {
