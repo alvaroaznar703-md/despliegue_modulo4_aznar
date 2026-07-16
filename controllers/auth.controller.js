@@ -10,17 +10,20 @@ export async function login(req, res) {
             return res.status(401).json({
                 mensaje: "Email o contraseña incorrectos"
             });
+        
         }
 
         return res.status(200).json({
-    mensaje: "Login exitoso",
-    token: resultado.token,
-        usuario: resultado.usuario
-});
-    
+            mensaje: "Login exitoso.",
+            token: resultado.token,
+            usuario: resultado.usuario
+        });
+
     } catch (error) {
         return res.status(500).json({
-            mensaje: "Error interno del servidor"
+            mensaje: "Error interno del servidor.",
+            error: error.message
         });
     }
 }
+
